@@ -1,0 +1,8 @@
+#include "structural_compression.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#define ROUNDS 1000000u
+size_t ref_encode(const sc_token*,size_t,uint8_t*,unsigned*,unsigned*);
+static uint32_t rng=0xC0DEC0DEu;static uint32_t next(void){rng^=rng<<13;rng^=rng>>17;rng^=rng<<5;return rng;}
+int main(void){static const uint32_t seeds[]={1,7,19,42,101,12345,65537,0xabcdef01u,0xdeadbeefu,0x31415926u};sc_config cfg={64,64,64};size_t z,a,w,need,refsize;void*arena;sc_ctx c;sc_token in[64],out[64];uint8_t enc[144],reference[144];unsigned seed,k,refmode,refu;sc_metrics metrics;if(sc_memory_requirements(cfg,&z,&a)!=SC_OK)return 2;arena=malloc(z);if(!arena||sc_init(&c,arena,z,cfg)!=SC_OK)return 2;for(seed=0;seed<10;seed++){rng=seeds[seed];for(k=0;k<ROUNDS/10;k++){unsigned n=1+next()%64,i,b=(n>1)?next()%((n+1)/2):0,leaves=b+1,unary=n-2*b-1,pos=0;for(i=0;i<leaves;i++)in[pos++]=(sc_token){(uint8_t)(next()%8),0};for(i=0;i<b;i++)in[pos++]=(sc_token){(uint8_t)(next()%8),2};for(i=0;i<unary;i++)in[pos++]=(sc_token){(uint8_t)(next()%8),1};if(pos!=n)return 3;refsize=ref_encode(in,n,reference,&refmode,&refu);if(!refsize)return 4;if(sc_measure(&c,in,n,&need,&metrics)!=SC_OK)return 5;if((unsigned)metrics.mode!=refmode||metrics.unique_nodes!=refu||need!=refsize)return 6;if(sc_encode(&c,in,n,enc,sizeof enc,&w,&metrics)!=SC_OK)return 7;if(w!=refsize||memcmp(enc,reference,w)){fprintf(stderr,"canonical snapshot mismatch seed=%u sample=%u\n",seed,k);return 8;}if(sc_decode(&c,enc,w,out,64,&need)!=SC_OK||need!=n||memcmp(in,out,n*sizeof(sc_token))){fprintf(stderr,"roundtrip mismatch seed=%u sample=%u\n",seed,k);return 9;}}}free(arena);printf("canonical reference round trips: %u across %u seeds PASS\n",ROUNDS,10);return 0;}

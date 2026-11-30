@@ -1,0 +1,5 @@
+# Performance — nexora-compress
+
+Consult retained SC-008 evidence for named figures. Unreported code size, stack and latency statistics NOT MEASURED.
+
+Historical, workload-specific evidence only. Not a new benchmark or formal WCET. Missing data is NOT MEASURED.
