@@ -1,3 +1,5 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+
 # Performance — nexora-compress
 
 Consult retained SC-008 evidence for named figures. Unreported code size, stack and latency statistics NOT MEASURED.
