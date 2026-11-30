@@ -6,6 +6,12 @@ Public headers in `include/` are normative for signatures, constants, and parame
 
 Initialize using the public API and provide buffers with the sizes and alignment it requires. Nullability, lengths, identifiers, integer ranges, and configuration must follow header validation rules. Check every return status. Output and state mutation on failure are unspecified unless function documentation or retained tests establish otherwise.
 
+## Implemented configuration bounds
+
+- `max_tokens` 1–65,535; `max_depth` 1–256; `max_unique_nodes` 1–8192. The context and aligned caller arena are separate caller-owned objects; use `sc_memory_requirements` for arena bytes/alignment. Encoding can select RAW fallback as defined by the API.
+
+The public header remains authoritative for return values and any additional input validity constraints.
+
 ## Memory and capacity
 
 The caller owns context, work, input, and output memory. Use sizing APIs and alignment rules where provided; do not infer smaller requirements. Production code has no intended internal heap fallback. Total application RAM also includes caller buffers, stack, and application state. Missing measurements are NOT MEASURED.
