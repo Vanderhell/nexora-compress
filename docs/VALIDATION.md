@@ -2,7 +2,7 @@
 
 # Validation — nexora-compress
 
-## Fresh packaging-session results (2026-11-30)
+## Local validation results (2026-11-30)
 
 **GCC 16.2.0 / CMake 4.4 / Ninja on Windows:** production-only build PASS; tests/examples build PASS. GCC CTest 1/1 PASS; examples 2/2 PASS.
 
@@ -14,9 +14,9 @@
 
 
 
-Historical closure reports host and ESP32-S3 PASS; conditionally positive for selected workloads.
+Retained host and ESP32-S3 records report PASS, with a workload-specific compression result.
 
-Historical records are not tests executed in this session. Hardware evidence is project-specific and does not establish universal MCU compatibility.
+Historical device evidence is distinct from current host results and does not establish universal MCU compatibility. Hardware evidence is project-specific and does not establish universal MCU compatibility.
 
 ## Platform classification
 
